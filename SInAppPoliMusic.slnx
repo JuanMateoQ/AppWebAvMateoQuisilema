@@ -8,4 +8,10 @@
     <Project Path="EntityLayer.PoliMusicV3/EntityLayer.PoliMusicV3.csproj" Id="13c58c2f-c2d5-4033-863c-26681283e6b5" />
     <Project Path="WebAppPoliMusicV3/WebAppPoliMusicV3.csproj" Id="6e5c3ddf-8d9a-4722-9b5a-886b3c1c2269" />
   </Folder>
+  <Folder Name="/WebAppPoliMusicV4_ASPX_ASMX_F4.8/">
+    <Project Path="WebAppPoliMusicV4/WebAppPoliMusicV4.csproj" Id="a87b23d9-0f0d-4280-be7d-d0045a910843">
+      <BuildDependency Project="WebServicePoliMusicV4/WebServicePoliMusicV4.csproj" />
+    </Project>
+    <Project Path="WebServicePoliMusicV4/WebServicePoliMusicV4.csproj" Id="d076321f-bf72-44c1-8ad4-1ec22ad6cb24" />
+  </Folder>
 </Solution>

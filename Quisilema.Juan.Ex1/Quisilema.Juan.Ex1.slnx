@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="BLL.Quisilema.Mateo.Ex1/BLL.Quisilema.Juan.Ex1.csproj" />
+  <Project Path="DAL.Quisilema.Mateo.Ex1/DAL.Quisilema.Juan.Ex1.csproj" />
+  <Project Path="EntityLayer.Quisilema.Mateo.Ex1/EntityLayer.Quisilema.Juan.Ex1.csproj" />
+  <Project Path="WebApp.Quisilema.Juan.Ex1/WebApp.Quisilema.Juan.Ex1.csproj" />
+</Solution>
