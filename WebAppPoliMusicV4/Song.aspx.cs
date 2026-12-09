@@ -1,10 +1,15 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
-using System.Linq;
+using System.IO;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Threading.Tasks;
 using System.Web;
 using System.Web.UI;
-using System.Web.UI.WebControls;
+using System.Xml.Serialization;
+using WebAppPoliMusicV4.Models;
 
 namespace WebAppPoliMusicV4
 {
@@ -16,8 +21,40 @@ namespace WebAppPoliMusicV4
             {
                 BindData();
                 BindDataSet();
+                RegisterAsyncTask(new PageAsyncTask(LoadSongsRestXmlAsync));
             }
         }
+
+        private async Task LoadSongsRestXmlAsync()
+        {
+            string apiSongUrl = ConfigurationManager.AppSettings["ApiSongUrl"];
+            using (HttpClient client = new HttpClient())
+            {
+                try
+                {
+                    client.DefaultRequestHeaders.Accept.Clear();
+                    client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/xml"));
+
+                    HttpResponseMessage response = await client.GetAsync(apiSongUrl);
+                    response.EnsureSuccessStatusCode();
+
+                    string xml = await response.Content.ReadAsStringAsync();
+                    XmlSerializer serializer = new XmlSerializer(typeof(List<SongModel>), new XmlRootAttribute("ArrayOfSong"));
+                    using (StringReader reader = new StringReader(xml))
+                    {
+                        List<SongModel> songs = (List<SongModel>)serializer.Deserialize(reader);
+                        gridViewSongRestXml.DataSource = songs;
+                        gridViewSongRestXml.DataBind();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    string safeMessage = HttpUtility.JavaScriptStringEncode("Error: " + ex.Message);
+                    ClientScript.RegisterStartupScript(GetType(), "RestXmlError", "alert('" + safeMessage + "');", true);
+                }
+            }
+        }
+
         private void BindData()
         {
             ServiceReferenceSong.Song[] songs = new ServiceReferenceSong.WebServiceSongSoapClient().Read();
@@ -27,6 +64,7 @@ namespace WebAppPoliMusicV4
                 gridViewSong.DataBind();
             }
         }
+
         private void BindDataSet()
         {
             DataTable dtSong = new ServiceReferenceSong.WebServiceSongSoapClient().ReadDataSet().Tables[0];
@@ -37,6 +75,4 @@ namespace WebAppPoliMusicV4
             }
         }
     }
-
-
 }
